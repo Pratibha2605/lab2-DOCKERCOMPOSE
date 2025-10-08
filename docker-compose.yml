@@ -1,0 +1,18 @@
+#version: "3.9"
+#services:
+  # TODO: Define backend service
+  # TODO: Define frontend service
+  # TODO: Add ports and dependencies
+
+services:
+  backend:
+    build: ./backend          # path to backend Dockerfile
+    ports:
+      - "5000:5000"          # expose backend port to host
+
+  frontend:
+    build: ./frontend         # path to frontend Dockerfile
+    ports:
+      - "3000:3000"           # expose frontend port to host
+    depends_on:
+      - backend               # ensure backend starts first
